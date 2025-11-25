@@ -1,0 +1,578 @@
+/* --- CSS resets --- */
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+img {
+    max-inline-size: 100%;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- Variables --- */
+:root {
+    --content-width: calc(1280 / 16 * 1rem);
+    --primary-font: "Verdana";
+    --primary-50: rgb(248 250 248);
+    --primary-100: rgb(245, 224, 240);
+    --primary-200: rgba(255, 141, 196, 0.9);
+    --primary-300: rgb(255, 208, 236);
+    --primary-400: rgb(174 191 170);
+    --primary-500: rgb(0, 0, 0);
+    --primary-600: rgb(123 135 121);
+    --primary-700: rgb(255, 101, 190);
+    --primary-800: rgb(101, 24, 70);
+    --primary-900: rgb(255, 41, 169);
+    --primary-950: rgb(36 40 35);
+
+    --dark-gray: rgb(223, 25, 71);
+}
+
+/* --- Color theme settings --- */
+.light {
+    --text-color: var(--primary-900);
+    --bg-color: var(--primary-100);
+    --bg-color-content: var(--primary-300);
+    --box-shadow-color: var(--primary-300);
+}
+
+.dark {
+    --text-color: var(--primary-200);
+    --bg-color: var(--primary-950);
+    --bg-color-content: var(--primary-800);
+    --box-shadow-color: var(--dark-gray);
+}
+
+
+.dark .site-link {
+    color: var(--primary-900);
+}
+
+
+/* *** ANGEPASSTE REGEL *** */
+/* 'margin-block-end' durch 'margin-bottom' ersetzt und 'line-height' hinzugefügt */
+h1, h2, h3, h4, h5, h6, p {
+    margin-bottom: 1em; /* Standard-Abstand nach dem Element */
+    /* Fügt eine etwas größere Zeilenhöhe für bessere Lesbarkeit langer Absätze hinzu */
+    line-height: 1.6;
+}
+
+
+button {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55em 0.75em;
+    border: 1px solid var(--primary-700);
+    border-radius: 5px;
+    background-color: var(--primary-200);
+    cursor: pointer;
+    transition: background-color 150ms ease-in-out;
+}
+
+button:hover {
+    background-color: var(--primary-300);
+}
+
+
+@import url('https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@400;600&display=swap');
+
+body {
+    font-family: 'Quicksand';
+    background-color: #fafafa;
+    color: rgb(255, 101, 190);
+}
+
+h1, h2, h3 {
+    font-family: 'Parisienne', cursive;
+    color: rgb(255, 101, 190);
+    letter-spacing: 0.5px;
+}
+
+
+main {
+    color: var(--text-color);
+    background-color: var(--bg-color-content);
+    padding-block: 2rem;
+}
+
+section {
+    padding-block: 0.5rem;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.5rem;
+    padding-block: 1rem;
+    background-color: rgba(255, 234, 136, 0.9);
+}
+
+footer {
+    padding-block: 2rem;
+    background-color: rgba(255, 234, 136, 0.9);
+
+    /* NEU: Zentriert Block-Elemente im Footer */
+    text-align: center;
+}
+
+
+.about-container {
+    display: flex;
+    flex-direction: column; /* Standardmäßig: Bild über Text (für Mobilgeräte) */
+    gap: 2rem; /* Größerer Abstand zwischen Bild und Text */
+    align-items: center; /* Alles zentrieren */
+    padding-top: 30px; /* Mehr Platz nach oben */
+    margin-bottom: 50px;
+    text-align: center; /* Text im Container zentrieren */
+}
+
+/* Nur den Textbereich auf linksbündig setzen, damit er lesbar bleibt */
+.about-text {
+    flex: 1;
+    text-align: left;
+    max-width: 600px; /* Begrenzt die Breite des Textes für bessere Lesbarkeit */
+}
+
+.float-image {
+    width: 250px; /* Leicht verkleinert für bessere Proportionen */
+    height: 250px; /* Feste Höhe, um eine perfekte Kreisform zu gewährleisten */
+    object-fit: cover; /* Stellt sicher, dass das Bild ohne Verzerrung in den Kreis passt */
+    flex-shrink: 0;
+
+    /* VISUELLE AUFWERTUNG */
+    border-radius: 50%; /* WICHTIG: Erzeugt die Kreisform */
+    border: 5px solid var(--primary-700); /* Rosa Rahmen passend zum Theme */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); /* Starker, weicher Schatten */
+    transform: rotate(2deg); /* Optional: Ein leichter Tilt für einen verspielten Look */
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Interaktiver Effekt */
+.float-image:hover {
+    transform: rotate(0deg) scale(1.02);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.about-text {
+    flex: 1;
+}
+
+
+.reiselink {
+    display: block;
+    margin-top: 1rem;
+}
+
+
+
+
+.container {
+    padding-inline: 2rem;
+    max-inline-size: var(--content-width);
+    margin: 0 auto;
+    box-shadow: 0px 0px 3px var(--box-shadow-color);
+}
+
+
+
+.logo {
+    inline-size: 8rem;
+    block-size: auto;
+}
+
+.main-nav {
+    display: none;
+    margin-inline-start: auto;
+    padding: 1rem 0.25rem 0.25rem;
+    inline-size: 100%;
+    opacity: 1;
+    transition: opacity 150ms ease-in-out;
+}
+
+.main-menu {
+    display: flex;
+    gap: 3rem;
+}
+
+.main-nav a, .site-link {
+    color: var(--primary-900); /* Haupttextfarbe: Dunkelrosa */
+    text-decoration: none;
+    font-weight: 600; /* Etwas dicker für mehr Präsenz */
+    padding: 5px 8px; /* Kleiner Klickbereich */
+    border-radius: 5px;
+    transition: all 0.2s ease-in-out;
+}
+
+.main-nav a:hover {
+    /* Leichter, pastelliger Hintergrund beim Hover */
+    background-color: var(--primary-200);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Subtiler Schatten */
+    color: var(--primary-800); /* Etwas dunklerer Text beim Hover */
+}
+
+
+.main-header:has(#menu-toggle[aria-expanded="true"]) {
+    .main-nav {
+        display: block;
+    }
+}
+
+
+#dm-toggle {
+    margin-inline-start: auto;
+}
+
+#dm-toggle svg {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+}
+
+#dm-toggle {
+
+    &[data-theme="light"] {
+        .icon-sun {
+            display: block;
+        }
+
+        .icon-moon {
+            display: none;
+        }
+    }
+
+
+    &[data-theme="dark"] {
+        .icon-sun {
+            display: none;
+        }
+
+        .icon-moon {
+            display: block;
+        }
+    }
+}
+
+#menu-toggle {
+
+    &[aria-expanded="true"] {
+        .icon-hamburger {
+            display: none;
+        }
+
+        .icon-close {
+            display: block;
+        }
+    }
+
+
+    &[aria-expanded="false"] {
+        .icon-hamburger {
+            display: block;
+        }
+
+        .icon-close {
+            display: none;
+        }
+    }
+}
+
+#about a {
+    display: inline-block;
+    margin: 1em 0 2em;
+}
+
+
+footer p {
+    margin-block: 0;
+}
+
+
+@media (min-width: calc(768 / 16 * 1rem)) {
+    .main-header {
+        column-gap: 3rem;
+    }
+
+    .main-nav {
+        display: block;
+        width: auto;
+        padding: 0;
+    }
+
+
+    #dm-toggle {
+        order: 3;
+    }
+
+    #menu-toggle {
+        display: none;
+    }
+}
+
+
+.starting-style {
+
+    .main-nav {
+        opacity: 0;
+
+        @media (min-width: calc(768 / 16 * 1rem)) {
+            opacity: 1;
+        }
+    }
+}
+
+
+
+
+.projects-gallery {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.project-item {
+    position: relative;
+    flex: 1 1 calc(33.333% - 0.66rem);
+}
+
+.project-item img {
+    width: 100%;
+    height: 400px;
+    display: block;
+    border-radius: 6px;
+    position: relative;
+}
+
+.project-text {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    color: white;
+    background-color: rgba(18, 126, 140, 0.28);
+    padding: 0.5rem 1rem;
+    border-radius: 3px;
+    font-weight: bold;
+    z-index: 1;
+    text-align: center;
+    transform: translateX(-50%);
+}
+
+
+
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: rgba(255, 208, 236, 0.2);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(255, 101, 190, 0.3);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.contact-form label {
+    font-weight: bold;
+    color: rgb(255, 101, 190);
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 0.75rem;
+    border-radius: 10px;
+    border: 1px solid rgb(255, 101, 190);
+    outline: none;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: rgb(255, 41, 169);
+    box-shadow: 0 0 5px rgb(255, 41, 169);
+}
+
+.contact-form button {
+    padding: 0.75rem;
+    background-color: rgb(255, 101, 190);
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.contact-form button:hover {
+    background-color: rgb(255, 41, 169);
+}
+
+
+
+.reiselink {
+    display: inline-block;
+    background-color: rgba(255, 234, 136, 0.9);
+    color: #ff65be;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+    border: none;
+}
+
+.reiselink:hover {
+    background-color: rgba(255, 187, 220, 0.9);
+    transform: scale(1.05);
+}
+
+.andererLink {
+    /* WICHTIG: Zurück auf inline-block, damit er nur so breit ist wie der Inhalt */
+    display: inline-block;
+
+    /* margin: 0 auto; wird entfernt, da es bei inline-block nicht funktioniert */
+    /* Die Zentrierung erfolgt jetzt über 'text-align: center;' im Footer */
+
+    background-color: rgba(255, 187, 220, 0.9);
+    color: #ff65be;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+    border: none;
+}
+
+.andererLink:hover {
+    background-color: rgb(245, 224, 240);
+    transform: scale(1.05);
+}
+
+
+@media (max-width: 768px) {
+    .projects-gallery {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .project-item img {
+        height: auto;
+    }
+}
+
+/* --- Allgemeine Gestaltung des Über-mich-Containers --- */
+
+/* Sorgt für eine schöne Einrückung des Hauptbilds (falls es neben dem ersten Textblock liegt) */
+.about-container {
+    padding-top: 20px;
+    margin-bottom: 40px; /* Abstand zur ersten Themenbox */
+    /* Hinweis: Die 'float-image'-Regeln in Ihrem alten CSS bleiben bestehen,
+       um das Bild links oder rechts vom ersten Text zu positionieren. */
+}
+
+/* --- Gestaltung der einzelnen Themenblöcke (Stacking-Design) --- */
+
+/* Style für jeden Block (Mein Blick auf die Welt, Studium, Handwerk) */
+.thema-block {
+    /* STACKING & ABSTAND (Vertikale Anordnung sicherstellen) */
+    display: block;
+    width: 100%;
+    margin-bottom: 30px; /* Vertikaler Abstand zwischen den Boxen */
+
+    /* OPITSCHE ABGRENZUNG (Freundlicher, cleaner Look) */
+    padding: 25px;
+
+    /* Nutzt die Pastellfarben (Anpassung an Ihr Farbschema) */
+    background-color: var(--primary-100, #f5e0f5); /* Sehr heller, pastelliger Hintergrund */
+    border: 1px solid var(--primary-300, #ffc0e0); /* Zarte Umrandung in Rosa */
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Dezenter Schatten für Tiefe */
+}
+
+/* Gestaltung der Unterüberschriften in den Blöcken */
+.thema-block h3 {
+    color: var(--primary-900, rgb(255, 101, 190)); /* Kräftige Farbe für die Lesbarkeit */
+    border-bottom: 2px solid var(--primary-500, #ff88cc); /* Rosa Trennlinie unter der Überschrift */
+    padding-bottom: 8px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+/* Gestaltung für die Listenpunkte (Skills) */
+.thema-block ul {
+    list-style-type: '• '; /* Ersatz durch den eleganten gefüllten Punkt */
+    padding-left: 1.5rem;
+    line-height: 1.6;
+}
+
+.thema-block li {
+    margin-bottom: 5px;
+}
+
+
+/* --- Neuer, schönerer Button für Instagram --- */
+
+/* --- Neuer, schönerer Button für Instagram (KORRIGIERT) --- */
+
+.instagram-button {
+    /* WICHTIG: ÄNDERUNG ZU FLEX FÜR ZENTRIERUNG MIT MARGIN */
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Zentriert Text/Icon innerhalb des Buttons */
+
+    /* ZENTRIERUNG: Oben/Unten Abstand, Links/Rechts 'auto' */
+    margin: 20px auto 30px auto;
+
+    /* BREITE BEGRENZEN */
+    max-width: 300px; /* Hält den Button auf großen Bildschirmen kompakt */
+    width: 90%; /* Sorgt für Responsivität auf sehr kleinen Bildschirmen */
+
+    padding: 12px 25px;
+
+    /* Hintergrund und Farben (unverändert) */
+    background: linear-gradient(135deg, var(--primary-500, #ff88cc) 0%, var(--primary-700, #e05eaf) 100%);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+
+    /* Form und Schatten (unverändert) */
+    border: none;
+    border-radius: 30px;
+    box-shadow: 0 8px 15px rgba(255, 101, 190, 0.3);
+
+    /* Übergangseffekte für Animationen (unverändert) */
+    transition: all 0.3s ease-in-out;
+}
+
+/* Hover-Effekte für Interaktion */
+.instagram-button:hover {
+    background: linear-gradient(135deg, var(--primary-700, #e05eaf) 0%, var(--primary-900, #c43a91) 100%); /* Farbverlauf beim Hover dunkler */
+    transform: translateY(-3px) scale(1.02); /* Leichter Lift- und Skalierungseffekt */
+    box-shadow: 0 12px 20px rgba(255, 101, 190, 0.4); /* Schatten wird beim Hover stärker */
+}
+
+/* Wenn Sie ein Icon hinzufügen, hier das Styling dafür (optional, wenn Sie ein SVG/Emoji nutzen) */
+.instagram-button .icon {
+    margin-right: 8px; /* Abstand zwischen Icon und Text */
+    font-size: 1.3rem; /* Größe des Icons */
+}
+
+/* Anpassung, wenn das Bild gefloatet ist, damit der Button mittig unter dem Bild bleibt */
+.about-container .float-image + .instagram-button {
+    display: flex; /* Bleibt flex, aber als Block */
+    width: 300px; /* Gleiche Breite wie das Bild */
+    margin-left: auto; /* Zentrierung unter dem gefloateten Bild */
+    margin-right: auto;
+}
+
